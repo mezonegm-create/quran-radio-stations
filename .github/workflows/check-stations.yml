@@ -1,0 +1,41 @@
+name: فحص الإذاعات
+
+on:
+  schedule:
+    - cron: '0 3 * * *'   # كل يوم الساعة 5 الصبح بتوقيت القاهرة
+  workflow_dispatch:       # تقدر تشغله بإيدك من تبويب Actions
+  push:
+    paths: ['stations.json']
+  pull_request:
+    paths: ['stations.json']
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - name: التأكد إن القايمة سليمة
+        run: node tools/validate-file.mjs stations.json
+
+  check:
+    needs: validate
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - name: تجربة كل روابط البث
+        run: node tools/check-stations.mjs
+      - name: فتح أو تحديث Issue بالإذاعات الواقفة
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: node tools/report-issue.mjs
