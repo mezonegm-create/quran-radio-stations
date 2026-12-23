@@ -32,6 +32,7 @@
     {"id":"sa_makkah","type":"country","name":"إذاعة القرآن الكريم من مكة المكرمة","country":"SA","url":"https://stream.radiojar.com/4wqre23fytzuv"},
     {"id":"ae_sharjah","type":"country","name":"إذاعة القرآن الكريم من الشارقة","country":"AE","note":"الإذاعة الرسمية","url":"https://l3.itworkscdn.net/smcquranlive/quranradiolive/icecast.audio"},
     {"id":"bh_quran","type":"country","name":"إذاعة القرآن الكريم البحرين 106.1","country":"BH","note":"الإذاعة الرسمية","url":"https://5c7b683162943.streamlock.net/live/ngrp:radio-106-1_all/playlist.m3u8","hls":true},
+    {"id":"om_quran","type":"country","name":"إذاعة القرآن الكريم سلطنة عُمان","country":"OM","note":"الإذاعة الرسمية","url":"https://partwota.cdn.mgmlcdn.com/quranrdoorg/quranrdo.stream_aac/chunklist.m3u8","hls":true},
     {"id":"ps_quran","type":"country","name":"إذاعة القرآن الكريم (فلسطين)","country":"PS","note":"قرآن وبرامج إيمانية","url":"https://live.atyaf.co/listen/shabab/stream"},
     {"id":"lb_ayat","type":"country","name":"إذاعة آيات القرآن","country":"LB","url":"https://stream.zeno.fm/1fatuk10fkhvv"},
     {"id":"lb_irtiqaa","type":"country","name":"إذاعة ارتقاء - القرآن","country":"LB","url":"https://streaming.radio.co/s596b42805/listen"},
